@@ -139,6 +139,20 @@ The Docker volume is separate from `server/storage` on your computer. The
 container starts with a newly seeded catalog; existing local accounts and
 orders are not copied into it.
 
+## Run with Jenkins
+
+The root `Jenkinsfile` runs backend tests in Node 22, builds and starts the app
+with Docker Compose, then checks `http://127.0.0.1:3001/api/health`. Configure
+the Jenkins agent with Docker, Docker Compose, and `curl` available, and add
+the Groq key under **Manage Jenkins → Credentials** as a **Secret text**
+credential with the ID `GROQ_API_KEY`. Create a Pipeline job that uses this
+repository and its `Jenkinsfile`; the deployment is available at
+`http://localhost:3001` on the Jenkins host.
+
+The pipeline creates a temporary root `.env` for Compose and removes it when
+the deploy step exits. It refuses to overwrite an existing `.env` in a reused
+Jenkins workspace.
+
 ## Ports and files
 
 | Piece | Where |
